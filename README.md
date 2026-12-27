@@ -78,38 +78,6 @@ Detailed technical documentation is available in the following files:
 - [Implementation Details](docs/implementation.md)
 - [Project Guide](docs/)
 
-## Project Screenshots
-
-### 01. Workflow Overview
-
-![Workflow Overview](screenshots/01-workflow-overview.png)
-
-### 02. Document Ingestion
-
-![Document Ingestion](screenshots/02-document-ingestion.png)
-
-### 03. AI Agent Configuration
-
-![AI Agent Configuration](screenshots/03-ai-agent-configuration.png)
-
-### 04. Supabase Vector Store
-
-![Supabase Vector Store](screenshots/04-supabase-vector-store.png)
-
-### 05. Chat Memory
-
-![Chat Memory](screenshots/05-chat-memory.png)
-
-### 06. Web Chat Interface
-
-![Web Chat Interface](screenshots/06-web-chat-interface.png)
-
-### 07. Testing Results
-
-![Testing Results](screenshots/07-testing-results.png)
-
----
-
 ## Project Scope
 
 This project focuses on developing a document-grounded academic assistant using RAG technology. The responses are generated based on the information available in the provided knowledge base.
