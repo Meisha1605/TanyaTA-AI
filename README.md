@@ -1,128 +1,131 @@
 # TanyaTA-AI
-### AI Chatbot Berbasis Retrieval-Augmented Generation (RAG) untuk Panduan Penulisan Tugas Akhir
+### AI Chatbot for Final Thesis Writing Guidelines
 
-TanyaTA-AI merupakan aplikasi chatbot berbasis Artificial Intelligence (AI) yang dikembangkan menggunakan pendekatan **Retrieval-Augmented Generation (RAG)**. Aplikasi ini dirancang untuk membantu mahasiswa memperoleh informasi mengenai Panduan Penulisan Ilmiah Tugas Akhir Skripsi melalui interaksi percakapan.
+An AI-powered chatbot built using **Retrieval-Augmented Generation (RAG)** to help university students find and understand information from their Final Thesis Writing Guidelines.
 
-Sistem memanfaatkan dokumen Panduan Penulisan Ilmiah Tugas Akhir Skripsi sebagai *knowledge base*. Informasi dari dokumen diproses menjadi embedding dan disimpan ke dalam Supabase Vector Store. Ketika pengguna mengajukan pertanyaan, AI Agent melakukan pencarian informasi yang relevan sebelum menghasilkan jawaban menggunakan Google Gemini.
+The system retrieves relevant information from a document knowledge base and generates contextual responses through an AI agent.
 
-## Fitur Utama
+---
 
-- **Document Processing:** Mengambil dan memproses dokumen PDF dari Google Drive.
-- **Text Embedding:** Mengubah informasi dokumen menjadi representasi vektor menggunakan Google Gemini Embeddings.
-- **Vector Database:** Menyimpan dan mengelola embedding menggunakan Supabase Vector Store.
-- **Semantic Retrieval:** Mencari informasi relevan melalui tool `pencarian_skripsi`.
-- **AI-Powered Response:** Menghasilkan jawaban menggunakan Google Gemini Chat Model.
-- **Conversation Memory:** Mempertahankan konteks percakapan menggunakan PostgreSQL Chat Memory.
-- **Web Chat Interface:** Menyediakan antarmuka chatbot yang dapat diakses melalui browser.
+## Overview
 
-## Teknologi yang Digunakan
+TanyaTA-AI was developed to make academic guidance more accessible through conversational interaction.
 
-| Teknologi | Fungsi |
+Instead of manually searching through lengthy documents, students can ask questions and receive answers based on the provided academic guidelines.
+
+The project combines document processing, vector-based retrieval, and generative AI into a single workflow.
+
+## System Architecture
+
+The system follows a Retrieval-Augmented Generation (RAG) pipeline:
+
+1. **Document Ingestion** — Processes the academic guideline document.
+2. **Text Processing** — Extracts and prepares document content for retrieval.
+3. **Vector Storage** — Stores document embeddings in Supabase Vector Store.
+4. **Information Retrieval** — Retrieves relevant context based on user queries.
+5. **AI Generation** — Google Gemini generates responses using the retrieved information.
+6. **Conversation Memory** — Maintains conversational context through PostgreSQL Chat Memory.
+
+For a more detailed explanation, see [System Architecture](docs/architecture.md).
+
+## Key Features
+
+- Document-based question answering.
+- Retrieval-Augmented Generation (RAG).
+- Semantic information retrieval.
+- AI-powered conversational responses.
+- Persistent conversation memory.
+- Web-based chat interface.
+
+## Technology Stack
+
+| Category | Technologies |
 |---|---|
-| n8n Self-Host | Workflow automation dan integrasi AI |
-| Google Drive | Penyimpanan dokumen sumber |
-| Google Gemini Embeddings | Menghasilkan embedding dokumen |
-| Google Gemini Chat Model | Menghasilkan jawaban chatbot |
-| Supabase Vector Store | Penyimpanan embedding dan retrieval |
-| PostgreSQL | Penyimpanan riwayat percakapan |
-| GitHub | Dokumentasi dan penyimpanan workflow |
-
-## Arsitektur Sistem
-
-TanyaTA-AI menggabungkan proses pengolahan dokumen (*RAG Pipeline*) dan proses interaksi chatbot (*RAG AI Agent*) dalam **satu workflow n8n**.
-
-### 1. Document Ingestion
-
-Tahap ini digunakan untuk mengolah dokumen sumber menjadi knowledge base.
-
-1. Workflow mengambil dokumen PDF dari Google Drive.
-2. Default Data Loader memuat dan memproses dokumen.
-3. Google Gemini Embeddings mengubah konten dokumen menjadi representasi vektor.
-4. Supabase Vector Store menyimpan dokumen beserta embedding ke dalam tabel `documents`.
-
-### 2. Retrieval and AI Generation
-
-Tahap ini digunakan ketika pengguna mengajukan pertanyaan kepada chatbot.
-
-1. Chat Trigger menerima pesan dari pengguna.
-2. AI Agent memproses pertanyaan.
-3. Tool `pencarian_skripsi` melakukan pencarian informasi relevan pada Supabase Vector Store.
-4. Google Gemini Chat Model mengolah konteks hasil pencarian untuk menghasilkan jawaban.
-5. PostgreSQL Chat Memory menyimpan riwayat percakapan agar konteks interaksi dapat dipertahankan.
-6. Jawaban ditampilkan melalui Web Chat.
-
-## Alur Workflow
-
-**Document Ingestion:**
-
-Google Drive → Download File → Default Data Loader → Google Gemini Embeddings → Supabase Vector Store
-
-**Chatbot Interaction:**
-
-Chat Trigger → AI Agent → Google Gemini Chat Model
-
-Komponen pendukung AI Agent:
-- `pencarian_skripsi` → Supabase Vector Store
-- PostgreSQL Chat Memory → Penyimpanan riwayat percakapan
-
-## Pengujian Sistem
-
-Pengujian dilakukan menggunakan dua skenario utama:
-
-| Skenario | Hasil |
-|---|---|
-| Pertanyaan mengenai unsur-unsur judul Tugas Akhir yang tersedia dalam dokumen | Berhasil dijawab berdasarkan knowledge base |
-| Pertanyaan mengenai biaya pendaftaran yang tidak tersedia dalam dokumen | Chatbot memberikan respons bahwa informasi belum ditemukan |
-
-Pengujian dilakukan melalui canvas n8n dan antarmuka Web Chat. Hasil pengujian menunjukkan bahwa sistem dapat mengambil informasi yang relevan dan membatasi jawaban ketika informasi tidak tersedia dalam sumber pengetahuan.
+| Workflow Automation | n8n |
+| AI Model | Google Gemini |
+| RAG Framework | Retrieval-Augmented Generation |
+| Vector Database | Supabase Vector Store |
+| Conversation Memory | PostgreSQL |
+| Interface | Web Chat |
 
 ## Repository Structure
 
 ```text
 TanyaTA-AI/
 │
-├── README.md
-│
-├── workflow/
-│   └── AI-Chatbot-RAG-Panduan-Tugas-Akhir.json
-│
 ├── docs/
 │   ├── architecture.md
-│   └── implementation.md
+│   ├── implementation.md
+│   └── Project Guide
 │
 ├── screenshots/
-│   ├── workflow/
-│   ├── database/
-│   ├── testing/
-│   └── web-chat/
+│   ├── 01-workflow-overview.png
+│   ├── 02-document-ingestion.png
+│   ├── 03-ai-agent-configuration.png
+│   ├── 04-supabase-vector-store.png
+│   ├── 05-chat-memory.png
+│   ├── 06-web-chat-interface.png
+│   └── 07-testing-results.png
 │
-├── LICENSE
-└── .gitignore
+└── README.md
 ```
 
-## Demo
+## Implementation Documentation
 
-**Web Chat:**  
-https://n8n-der7cwczs9en.jkt6.sumopod.my.id/webhook/895bd274-03f7-4db0-a30b-9ce867175f44/chat
+Detailed technical documentation is available in the following files:
 
-## Workflow Documentation
+- [System Architecture](docs/architecture.md)
+- [Implementation Details](docs/implementation.md)
+- [Project Guide](docs/)
 
-File workflow JSON tersedia pada folder `workflow/`. File tersebut mendokumentasikan integrasi proses document ingestion dan AI chatbot dalam satu workflow n8n.
+## Project Screenshots
 
-## Batasan Sistem
+### 01. Workflow Overview
 
-- Knowledge base dibatasi pada dokumen Panduan Penulisan Ilmiah Tugas Akhir Skripsi yang digunakan dalam implementasi.
-- Jawaban chatbot bergantung pada informasi yang tersedia dan berhasil ditemukan melalui proses retrieval.
-- Informasi di luar cakupan dokumen tidak dijadikan dasar untuk menghasilkan jawaban faktual.
+![Workflow Overview](screenshots/01-workflow-overview.png)
 
-## Developer
+### 02. Document Ingestion
 
-**Meisha Bongi Teluma**
+![Document Ingestion](screenshots/02-document-ingestion.png)
 
-GitHub: [@Meisha1605](https://github.com/Meisha1605)
+### 03. AI Agent Configuration
 
-Repository: [TanyaTA-AI](https://github.com/Meisha1605/TanyaTA-AI)
+![AI Agent Configuration](screenshots/03-ai-agent-configuration.png)
+
+### 04. Supabase Vector Store
+
+![Supabase Vector Store](screenshots/04-supabase-vector-store.png)
+
+### 05. Chat Memory
+
+![Chat Memory](screenshots/05-chat-memory.png)
+
+### 06. Web Chat Interface
+
+![Web Chat Interface](screenshots/06-web-chat-interface.png)
+
+### 07. Testing Results
+
+![Testing Results](screenshots/07-testing-results.png)
 
 ---
 
-*Developed as an AI Agent implementation project using n8n and Retrieval-Augmented Generation (RAG).* 
+## Project Scope
+
+This project focuses on developing a document-grounded academic assistant using RAG technology. The responses are generated based on the information available in the provided knowledge base.
+
+The project is an academic implementation and is intended as a learning and development portfolio.
+
+## Author
+
+**Meisha Bongi Teluma**
+
+Information Technology Student  
+STT Terpadu Nurul Fikri, Indonesia
+
+- GitHub: [@Meisha1605](https://github.com/Meisha1605)
+- LinkedIn: [Meisha Bongi Teluma](https://www.linkedin.com/in/meisha-bongi-teluma-9a577630a/)
+
+---
+
+*Developed as an academic project exploring Artificial Intelligence, RAG, and workflow automation.*
